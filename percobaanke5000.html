@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Pernikahan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #006400; /* hijau tua */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      background: #90EE90; /* hijau muda */
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      width: 400px;
+      display: block;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+    .kua-title {
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-weight: bold;
+      font-family: 'Arial Black', Arial, sans-serif;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #ffffff;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #27ae60;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #219150;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Data Pernikahan</h2>
+    <div class="kua-title">KUA Sukorejo Kendal</div>
+
+    <form id="nikahForm">
+      <label for="Tanggal">Tanggal Pernikahan</label>
+      <input type="date" name="Tanggal" id="Tanggal" required />
+
+      <label for="Hari">Hari</label>
+      <input type="text" name="Hari" id="Hari" required readonly />
+
+      <label for="Jam">Jam</label>
+      <input type="time" name="Jam" required />
+
+      <label for="Nama_Calon_Suami">Nama Calon Suami</label>
+      <input type="text" name="Nama_Calon_Suami" required />
+
+      <label for="Nama_Calon_Istri">Nama Calon Istri</label>
+      <input type="text" name="Nama_Calon_Istri" required />
+
+      <label for="Wali">Nama Wali</label>
+      <input type="text" name="Wali" required />
+
+      <label for="Desa">Desa</label>
+      <select name="Desa" required>
+        <option value="" disabled selected>Pilih Desa</option>
+        <option value="BRINGINSARI">BRINGINSARI</option>
+        <option value="DAMARJATI">DAMARJATI</option>
+        <option value="GENTINGGUNUNG">GENTINGGUNUNG</option>
+        <option value="HARJODOWO">HARJODOWO</option>
+        <option value="KALIBOGOR">KALIBOGOR</option>
+        <option value="KALIPAKIS">KALIPAKIS</option>
+        <option value="KEBUMEN">KEBUMEN</option>
+        <option value="MULYOSARI">MULYOSARI</option>
+        <option value="NGADIWARNO">NGADIWARNO</option>
+        <option value="NGARGOSARI">NGARGOSARI</option>
+        <option value="PERON">PERON</option>
+        <option value="PESAREN">PESAREN</option>
+        <option value="PURWOSARI">PURWOSARI</option>
+        <option value="SELOKATON">SELOKATON</option>
+        <option value="SUKOREJO">SUKOREJO</option>
+        <option value="TAMANREJO">TAMANREJO</option>
+        <option value="TAMPINGWINARNO">TAMPINGWINARNO</option>
+        <option value="TRIMULYO">TRIMULYO</option>
+      </select>
+
+      <!-- ✅ Ubah tampilan menjadi “Akad di” tapi name tetap Alamat_Lokasi -->
+      <label for="Alamat_Lokasi">Akad di</label>
+      <select name="Alamat_Lokasi" id="Alamat_Lokasi" required>
+        <option value="" disabled selected>Pilih Lokasi Akad</option>
+        <option value="LUAR KANTOR">LUAR KANTOR</option>
+        <option value="KUA">KUA</option>
+      </select>
+
+      <label for="Penghulu_Hadir">Penghulu</label>
+      <select name="Penghulu_Hadir" required>
+        <option value="" disabled selected>Pilih Penghulu</option>
+        <option value="H. Askuri">H. Askuri</option>
+        <option value="H. Sobirin">H. Sobirin</option>
+        <option value="-">-</option>
+      </select>
+
+      <label for="Contact_Person">Contact Person</label>
+      <input type="text" name="Contact_Person" required />
+
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("nikahForm");
+    const tanggal = document.getElementById("Tanggal");
+    const hari = document.getElementById("Hari");
+
+    tanggal.addEventListener("change", () => {
+      const date = new Date(tanggal.value);
+      const hariList = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      hari.value = hariList[date.getDay()] || "";
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch("https://script.google.com/macros/s/AKfycbz5YASgZxmOBmJglwFpiSXaOuw7G_qVFCEr9DqMjPyCxRMYO0zy_2geWuacLWLmj3n2/exec", {
+          method: "POST",
+          body: new URLSearchParams(formData)
+        });
+
+        const text = await response.text();
+        alert(text);
+        form.reset();
+        hari.value = "";
+      } catch (err) {
+        alert("❌ Gagal mengirim data. Coba periksa koneksi atau script.");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
